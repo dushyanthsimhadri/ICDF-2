@@ -1,0 +1,16 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend/ ./backend/
+
+EXPOSE 8000
+
+ENV DATABASE_URL=sqlite:///./icdf.db
+ENV OLLAMA_BASE_URL=http://host.docker.internal:11434
+ENV OLLAMA_MODEL=qwen3:8b
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

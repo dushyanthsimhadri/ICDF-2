@@ -1,0 +1,8 @@
+crewai
+langchain-community
+duckduckgo-search
+playwright
+beautifulsoup4
+python-dotenv
+streamlit
+pyautogui
